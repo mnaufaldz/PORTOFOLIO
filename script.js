@@ -31,15 +31,40 @@ function runTypingEffect() {
 }
 document.addEventListener("DOMContentLoaded", runTypingEffect);
 
+const sections = document.querySelectorAll("#home, section, footer");
+const dotLinks = document.querySelectorAll(".dot-link");
+const orb1 = document.querySelector(".orb-1");
+const orb2 = document.querySelector(".orb-2");
+
 window.addEventListener("scroll", () => {
     const winScroll = document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     const scrolled = (winScroll / height) * 100;
-    document.getElementById("scrollIndicator").style.width = scrolled + "%";
+    
+    const indicator = document.getElementById("scrollIndicator");
+    if (indicator) indicator.style.width = scrolled + "%";
+
+    if (orb1) orb1.style.transform = `translateY(${winScroll * 0.18}px)`;
+    if (orb2) orb2.style.transform = `translateY(${-winScroll * 0.15}px)`;
 
     document.querySelectorAll(".reveal").forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 90) {
+        if (el.getBoundingClientRect().top < window.innerHeight - 100) {
             el.classList.add("active");
+        }
+    });
+
+    let currentId = "home";
+    sections.forEach(sec => {
+        const secTop = sec.offsetTop - 250;
+        if (winScroll >= secTop) {
+            currentId = sec.getAttribute("id");
+        }
+    });
+
+    dotLinks.forEach(dot => {
+        dot.classList.remove("active");
+        if (dot.getAttribute("href") === `#${currentId}`) {
+            dot.classList.add("active");
         }
     });
 });
