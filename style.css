@@ -335,6 +335,145 @@ section {
     background: rgba(56, 189, 248, 0.2);
     transform: translateY(-3px);
 }
+/* Work Experience Timeline Styling */
+.timeline-container {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.timeline-card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 24px;
+    padding: 36px 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.timeline-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-4px);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 22px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.timeline-header h3 {
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.company-sub {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+}
+
+.company-sub strong {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.duration-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    padding: 6px 14px;
+    background: rgba(99, 102, 241, 0.14);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 999px;
+    color: #c7d2fe;
+    white-space: nowrap;
+}
+
+.role-progression {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+}
+
+.role-item {
+    display: flex;
+    gap: 18px;
+    position: relative;
+}
+
+.role-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 22px;
+    bottom: -24px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.role-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #475569;
+    border: 3px solid var(--bg-primary);
+    margin-top: 5px;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.role-dot.active-dot {
+    background: var(--accent-cyan);
+    box-shadow: 0 0 12px var(--accent-cyan);
+}
+
+.role-content {
+    flex: 1;
+}
+
+.role-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.role-title-row h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.role-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--accent-cyan);
+}
+
+.role-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.68;
+}
+
+@media (max-width: 600px) {
+    .timeline-card {
+        padding: 26px 22px;
+    }
+}
 
 .portfolio-grid {
     display: grid;
