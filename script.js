@@ -57,3 +57,20 @@ document.querySelectorAll(".tilt-card").forEach(card => {
         card.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)";
     });
 });
+
+// 4. Easter Egg: Klik Foto Profil untuk Berubah Jadi Spider-Man
+const photoRing = document.getElementById("photoRing");
+const profilePhoto = document.getElementById("profilePhoto");
+let isSpiderman = false;
+
+if (photoRing && profilePhoto) {
+    photoRing.addEventListener("click", () => {
+        profilePhoto.classList.add("flipping");
+
+        setTimeout(() => {
+            isSpiderman = !isSpiderman;
+            profilePhoto.src = isSpiderman ? "foto-spiderman.jpeg" : "foto-profil.jpeg";
+            profilePhoto.classList.remove("flipping");
+        }, 250);
+    });
+}
