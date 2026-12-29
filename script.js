@@ -1,22 +1,87 @@
+// 1. Web Audio API Synthesizer (SFX Tanpa Perlu File MP3 Tambahan)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+
+function playClickSFX() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.045);
+    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.045);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.05);
+}
+
+function playWebThwipSFX() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const now = audioCtx.currentTime;
+
+    // 1. Suara Desisan Udara Jaring (White Noise Burst)
+    const bufferSize = audioCtx.sampleRate * 0.18;
+    const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const output = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+    }
+
+    const whiteNoise = audioCtx.createBufferSource();
+    whiteNoise.buffer = noiseBuffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(1200, now);
+    filter.frequency.exponentialRampToValueAtTime(4500, now + 0.15);
+
+    const noiseGain = audioCtx.createGain();
+    noiseGain.gain.setValueAtTime(0.45, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+
+    whiteNoise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(audioCtx.destination);
+    whiteNoise.start(now);
+
+    // 2. Suara Dentingan Pelontar Jaring (Thwip Pitch Sweep)
+    const osc = audioCtx.createOscillator();
+    const oscGain = audioCtx.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(1450, now + 0.12);
+
+    oscGain.gain.setValueAtTime(0.28, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+    osc.connect(oscGain);
+    oscGain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.16);
+}
+
+document.querySelectorAll(".sfx-click").forEach(el => {
+    el.addEventListener("click", playClickSFX);
+});
+
+// 2. Typing Effect
 const roles = [
     "Network & IT Infrastructure Specialist",
     "Information Systems Undergraduate",
     "CCTV & Surveillance Technician"
 ];
-let roleIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
+let roleIndex = 0, charIndex = 0, isDeleting = false;
 const typingEl = document.getElementById("typing-text");
 
 function runTypingEffect() {
     const currentText = roles[roleIndex];
-    if (isDeleting) {
-        typingEl.textContent = currentText.substring(0, charIndex - 1);
-        charIndex--;
-    } else {
-        typingEl.textContent = currentText.substring(0, charIndex + 1);
-        charIndex++;
-    }
+    typingEl.textContent = isDeleting
+        ? currentText.substring(0, --charIndex)
+        : currentText.substring(0, ++charIndex);
 
     let delay = isDeleting ? 45 : 90;
     if (!isDeleting && charIndex === currentText.length) {
@@ -31,6 +96,16 @@ function runTypingEffect() {
 }
 document.addEventListener("DOMContentLoaded", runTypingEffect);
 
+// 3. Cursor Spotlight Follow
+const spotlight = document.getElementById("cursorSpotlight");
+window.addEventListener("mousemove", (e) => {
+    if (spotlight) {
+        spotlight.style.left = e.clientX + "px";
+        spotlight.style.top = e.clientY + "px";
+    }
+});
+
+// 4. Cinematic Scroll Reveal, Parallax & Side Dots
 const sections = document.querySelectorAll("#home, section, footer");
 const dotLinks = document.querySelectorAll(".dot-link");
 const orb1 = document.querySelector(".orb-1");
@@ -39,10 +114,8 @@ const orb2 = document.querySelector(".orb-2");
 window.addEventListener("scroll", () => {
     const winScroll = document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
-    
     const indicator = document.getElementById("scrollIndicator");
-    if (indicator) indicator.style.width = scrolled + "%";
+    if (indicator) indicator.style.width = (winScroll / height) * 100 + "%";
 
     if (orb1) orb1.style.transform = `translateY(${winScroll * 0.18}px)`;
     if (orb2) orb2.style.transform = `translateY(${-winScroll * 0.15}px)`;
@@ -55,27 +128,19 @@ window.addEventListener("scroll", () => {
 
     let currentId = "home";
     sections.forEach(sec => {
-        const secTop = sec.offsetTop - 250;
-        if (winScroll >= secTop) {
-            currentId = sec.getAttribute("id");
-        }
+        if (winScroll >= sec.offsetTop - 250) currentId = sec.getAttribute("id");
     });
-
     dotLinks.forEach(dot => {
-        dot.classList.remove("active");
-        if (dot.getAttribute("href") === `#${currentId}`) {
-            dot.classList.add("active");
-        }
+        dot.classList.toggle("active", dot.getAttribute("href") === `#${currentId}`);
     });
 });
 
+// 5. 3D Tilt on Project Cards
 document.querySelectorAll(".tilt-card").forEach(card => {
     card.addEventListener("mousemove", (e) => {
         const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -6;
-        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 6;
+        const rotateX = (((e.clientY - rect.top) - rect.height / 2) / (rect.height / 2)) * -6;
+        const rotateY = (((e.clientX - rect.left) - rect.width / 2) / (rect.width / 2)) * 6;
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
     });
     card.addEventListener("mouseleave", () => {
@@ -83,15 +148,15 @@ document.querySelectorAll(".tilt-card").forEach(card => {
     });
 });
 
-// 4. Easter Egg: Klik Foto Profil untuk Berubah Jadi Spider-Man
+// 6. Easter Egg Foto Spider-Man + Web SFX
 const photoRing = document.getElementById("photoRing");
 const profilePhoto = document.getElementById("profilePhoto");
 let isSpiderman = false;
 
 if (photoRing && profilePhoto) {
     photoRing.addEventListener("click", () => {
+        playWebThwipSFX();
         profilePhoto.classList.add("flipping");
-
         setTimeout(() => {
             isSpiderman = !isSpiderman;
             profilePhoto.src = isSpiderman ? "foto-spiderman.jpeg" : "foto-profil.jpeg";
@@ -99,3 +164,70 @@ if (photoRing && profilePhoto) {
         }, 250);
     });
 }
+
+// 7. Interactive Project Modal
+const projectInfo = {
+    cctv: {
+        cat: "Security & Surveillance",
+        title: "CCTV Installation & Configuration",
+        desc: "Deployed multi-channel IP and analog cameras, configured NVR/DVR recording schedules, set up port forwarding, and enabled remote mobile live monitoring.",
+        tools: ["Dahua NVR/DVR", "IP Camera", "PoE Switch", "Mobile Remote View"]
+    },
+    mikrotik: {
+        cat: "Network Engineering",
+        title: "LAN & MikroTik Router Setup",
+        desc: "Designed local area network topologies, configured DHCP, Simple Queues bandwidth management, and automatic dual-ISP failover routing for continuous uptime.",
+        tools: ["MikroTik RouterOS", "Winbox", "Dual-WAN Failover", "LAN Routing"]
+    },
+    cabling: {
+        cat: "IT Infrastructure",
+        title: "Structured Network Cabling",
+        desc: "Executed end-to-end Cat6 UTP and fiber optic cable runs between server racks and operational counters, including RJ45 termination, port labeling, and signal testing.",
+        tools: ["Cat6 UTP", "Fiber Optic", "RJ45 Crimping", "Cable Tester"]
+    }
+};
+
+const modal = document.getElementById("projectModal");
+document.querySelectorAll(".open-modal-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const item = projectInfo[btn.dataset.project];
+        if (!item) return;
+        document.getElementById("modalCategory").textContent = item.cat;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalDesc").textContent = item.desc;
+        document.getElementById("modalTools").innerHTML = item.tools.map(t => `<span class="tech-pill">${t}</span>`).join("");
+        modal.classList.add("show");
+    });
+});
+document.getElementById("closeModalBtn")?.addEventListener("click", () => modal.classList.remove("show"));
+modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
+
+// 8. Floating Ambient Music Toggle
+const musicBtn = document.getElementById("musicToggleBtn");
+const bgAudio = document.getElementById("bgAudio");
+const musicLabel = document.getElementById("musicLabel");
+const equalizer = document.getElementById("equalizer");
+
+musicBtn?.addEventListener("click", () => {
+    if (bgAudio.paused) {
+        bgAudio.volume = 0.35;
+        bgAudio.play().then(() => {
+            musicLabel.textContent = "Backsound: On";
+            equalizer.classList.add("playing");
+        }).catch(() => {
+            musicLabel.textContent = "Add backsound.mp3";
+        });
+    } else {
+        bgAudio.pause();
+        musicLabel.textContent = "Backsound: Off";
+        equalizer.classList.remove("playing");
+    }
+});
+
+// 9. One-Click Copy Email + Toast Notification
+document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
+    navigator.clipboard.writeText("mnaufaldzaki18@gmail.com");
+    const toast = document.getElementById("toastMsg");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2600);
+});
