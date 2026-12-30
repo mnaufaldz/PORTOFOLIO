@@ -1,284 +1,306 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naufaldz Photobooth</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%23e11d48'/></svg>" />
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Naufal Dzaki — IT & Network Portfolio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
-
 <body>
-  <div id="screenFlash" class="screen-flash" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark"></span>
-      <span class="brand-name">NAUFALDZ</span>
-      <span class="brand-tag">BOOTH // 01</span>
+    <div class="cursor-spotlight" id="cursorSpotlight"></div>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <div class="ambient-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Floating Side Dots -->
+    <div class="side-dots">
+        <a href="#home" class="dot-link active" title="Home"></a>
+        <a href="#about" class="dot-link" title="About"></a>
+        <a href="#experience" class="dot-link" title="Experience"></a>
+        <a href="#portfolio" class="dot-link" title="Projects"></a>
+        <a href="#contact" class="dot-link" title="Contact"></a>
     </div>
 
-    <div class="topbar-actions">
-      <button id="langToggle" class="icon-btn mono" type="button" aria-label="Switch Language">
-        ID / EN
-      </button>
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle Theme">
-        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-      </button>
+    <!-- Floating Pill Navbar -->
+    <nav>
+        <a href="#home" class="logo sfx-click">Naufal<span>Dz.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home" class="sfx-click">Home</a></li>
+            <li><a href="#about" class="sfx-click">About</a></li>
+            <li><a href="#experience" class="sfx-click">Experience</a></li>
+            <li><a href="#portfolio" class="sfx-click">Projects</a></li>
+            <li><a href="#contact" class="sfx-click">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div id="home" class="hero">
+        <div class="hero-text">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Open to IT & Network Opportunities
+            </div>
+            <h1>Hi, I'm <span>Muhammad Naufal Dzaki</span></h1>
+            <div class="typing-wrapper">
+                <span id="typing-text"></span><span class="cursor">&nbsp;</span>
+            </div>
+            <p>Welcome to my portfolio website. Here, I showcase my hands-on projects, technical skills, and practical experience in networking and information systems.</p>
+            <div class="hero-actions">
+                <a href="#portfolio" class="btn-primary sfx-click">View My Work</a>
+                <a href="cv-naufal.pdf" download="CV-Muhammad-Naufal-Dzaki.pdf" class="btn-outline sfx-click">⬇ Download CV</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="photo-ring" id="photoRing" title="Click to switch mode!">
+                <img src="foto-profil.jpeg" alt="Muhammad Naufal Dzaki" class="profile-pic" id="profilePhoto">
+            </div>
+            <span class="photo-hint"> Don't click photo</span>
+        </div>
     </div>
-  </header>
 
-  <nav class="mobile-nav" aria-label="Mobile View Switcher">
-    <button id="mobTabStudio" class="mob-nav-btn active" type="button" data-i18n="mob_studio">1. Studio Kamera</button>
-    <button id="mobTabPrint" class="mob-nav-btn" type="button" data-i18n="mob_print">2. Hasil & Bingkai</button>
-  </nav>
-
-  <main class="workspace">
-    <section id="studioStage" class="studio-stage active-mobile">
-      <div class="mode-switcher" role="tablist">
-        <button id="tabCamera" class="mode-tab active" type="button" data-i18n="mode_camera">Kamera</button>
-        <button id="tabLdr" class="mode-tab" type="button" data-i18n="mode_ldr">LDR Live</button>
-        <button id="tabUpload" class="mode-tab" type="button" data-i18n="mode_upload">Galeri</button>
-      </div>
-
-      <div id="ldrPanel" class="ldr-bar hidden">
-        <div id="ldrSetupView" class="ldr-setup">
-          <button id="createRoomBtn" class="btn-primary btn-sm" type="button" data-i18n="ldr_create">Buat Room LDR</button>
-          <div class="ldr-join-group">
-            <input id="joinCodeInput" class="text-input input-sm mono" type="text" maxlength="4" placeholder="Kode 4 digit" data-i18n-placeholder="ldr_ph" />
-            <button id="joinRoomBtn" class="btn-secondary btn-sm" type="button" data-i18n="ldr_join">Gabung</button>
-          </div>
+    <!-- 01 // About Section -->
+    <section id="about" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">01 // Background</span>
+            <h2>About Me</h2>
+            <p>Bridging practical network infrastructure skills with modern information systems.</p>
         </div>
-
-        <div id="ldrActiveView" class="ldr-active hidden">
-          <div class="ldr-room-info">
-            <span class="mono ldr-code-badge">ROOM: <strong id="roomCodeDisplay">----</strong></span>
-            <span id="ldrConnStatus" class="ldr-status-text" data-i18n="ldr_waiting">Menunggu pasangan...</span>
-          </div>
-          <div class="ldr-room-actions">
-            <button id="copyLdrLinkBtn" class="btn-secondary btn-sm" type="button" data-i18n="ldr_copy">Salin Link</button>
-            <button id="leaveLdrBtn" class="btn-ghost btn-sm" type="button" data-i18n="ldr_leave">Keluar</button>
-          </div>
-        </div>
-      </div>
-
-            <div id="cameraPanel" class="viewfinder-card">
-        <div class="viewfinder-hud top">
-          <div class="rec-badge">
-            <span id="recDot" class="rec-dot"></span>
-            <span id="recStatus" class="mono">STANDBY</span>
-          </div>
-          <div class="hud-controls">
-            <button id="flashToggleBtn" class="hud-pill mono" type="button" title="Flash">
-              FLASH: <span id="flashState">ON</span>
-            </button>
-            <button id="flipCamBtn" class="hud-pill" type="button" title="Ganti Kamera">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M20 7h-3l-2-2H9L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"></path>
-                <path d="M9 13a3 3 0 0 1 5.12-2.12L15 12m0 0v-3m0 3h-3"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="video-wrapper" id="videoWrapper">
-           <video id="videoPreview" autoplay playsinline muted></video>
-           <video id="remoteVideo1" class="remote-vid hidden" autoplay playsinline></video>
-           <video id="remoteVideo2" class="remote-vid hidden" autoplay playsinline></video>
-           <video id="remoteVideo3" class="remote-vid hidden" autoplay playsinline></video>
-
-          <div id="cameraFallback" class="camera-fallback hidden">
-            <p data-i18n="cam_denied">Akses kamera tidak aktif atau ditolak. Izinkan kamera di browser atau gunakan mode Galeri.</p>
-            <button id="retryCamBtn" class="btn-secondary" type="button" data-i18n="retry_cam">Aktifkan Kamera</button>
-          </div>
-          <div id="countdownOverlay" class="countdown-overlay hidden">
-            <span id="countdownNumber" class="mono">3</span>
-          </div>
-          <div class="viewfinder-crosshair" aria-hidden="true"></div>
-        </div>
-
-        <div class="viewfinder-hud bottom">
-          <span id="slotIndicator" class="mono">SLOT 0 / 4</span>
-          <span class="mono" id="filterLabelHud">FILTER: NORMAL</span>
-        </div>
-      </div>
-
-      <div id="uploadPanel" class="upload-card hidden">
-        <div class="upload-box" id="dropZone">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-            <path d="M21 15l-5-5L5 21"></path>
-          </svg>
-          <p class="upload-title" data-i18n="upload_title">Pilih foto dari perangkat</p>
-          <p class="upload-sub" data-i18n="upload_sub">Bisa pilih beberapa foto sekaligus sesuai jumlah slot layout</p>
-          <label class="btn-secondary file-label">
-            <span data-i18n="choose_files">Pilih File Foto</span>
-            <input id="galleryInput" type="file" accept="image/*" multiple hidden />
-          </label>
-        </div>
-      </div>
-
-      <div class="control-deck">
-        <div class="shutter-bar" id="cameraActionBar">
-          <button id="resetAllBtn" class="btn-ghost" type="button" data-i18n="btn_reset">Reset</button>
-          <button id="shutterBtn" class="shutter-trigger" type="button" aria-label="Mulai Foto">
-            <span class="shutter-core"></span>
-          </button>
-          <span class="shutter-hint mono" id="shutterHint" data-i18n="hint_capture">MULAI SESI</span>
-        </div>
-
-        <div class="deck-row">
-          <div class="control-group" id="shootModeGroupWrapper">
-            <label class="control-label" data-i18n="label_shoot_mode">Mode Jepret</label>
-            <div class="segmented" id="shootModeGroup">
-              <button type="button" class="seg-btn active" data-shoot="auto" data-i18n="shoot_auto">Auto</button>
-              <button type="button" class="seg-btn" data-shoot="manual" data-i18n="shoot_manual">Manual</button>
+        <div class="about-card">
+            <p>
+                A Computer and Network Engineering vocational graduate, currently pursuing an undergraduate degree in Information Systems. Passionate about building reliable network architectures, security surveillance systems, and efficient IT solutions.
+            </p>
+            <div class="tech-stack">
+                <span class="tech-pill">Computer Networking</span>
+                <span class="tech-pill">CCTV & NVR/DVR Systems</span>
+                <span class="tech-pill">MikroTik Routing</span>
+                <span class="tech-pill">Structured Cabling</span>
+                <span class="tech-pill">IT Troubleshooting</span>
+                <span class="tech-pill">Information Systems</span>
             </div>
-          </div>
-
-          <div class="control-group" id="timerControlGroup">
-            <label class="control-label" data-i18n="label_timer">Timer</label>
-            <div class="segmented" id="timerGroup">
-              <button type="button" class="seg-btn" data-timer="0">0s</button>
-              <button type="button" class="seg-btn active" data-timer="3">3s</button>
-              <button type="button" class="seg-btn" data-timer="5">5s</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <label class="control-label" data-i18n="label_layout">Layout</label>
-            <div class="segmented" id="layoutGroup">
-              <button type="button" class="seg-btn active" data-layout="strip4">4 Strip</button>
-              <button type="button" class="seg-btn" data-layout="strip3">3 Strip</button>
-              <button type="button" class="seg-btn" data-layout="grid4">2x2 Grid</button>
-              <button type="button" class="seg-btn" data-layout="single">1 Foto</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <label class="control-label" data-i18n="label_ratio">Rasio</label>
-            <div class="segmented" id="ratioGroup">
-              <button type="button" class="seg-btn active" data-ratio="4:3">4:3</button>
-              <button type="button" class="seg-btn" data-ratio="9:16">9:16</button>
-              <button type="button" class="seg-btn" data-ratio="3:4">3:4</button>
-              <button type="button" class="seg-btn" data-ratio="1:1">1:1</button>
-            </div>
-          </div>
         </div>
-
-        <div class="control-group">
-          <label class="control-label" data-i18n="label_filter">Filter Kamera (Dazz Cam Edition)</label>
-          <div class="filter-strip" id="filterStrip">
-            <button type="button" class="filter-chip active" data-filter="none" data-fx="none">Original</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.08) brightness(1.04) saturate(1.22) sepia(0.16) hue-rotate(-6deg)" data-fx="leak_warm">CPM35 (Classic)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.16) brightness(0.96) saturate(1.18) hue-rotate(12deg)" data-fx="ccd_blue">CCD R (2000s Digicam)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.12) brightness(1.03) saturate(1.3) sepia(0.22) hue-rotate(-10deg)" data-fx="leak_red">DQS (Warm Flash)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(0.92) brightness(1.06) saturate(0.88) sepia(0.26)" data-fx="grain_soft">FQS (Disposable)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.14) brightness(1.02) saturate(1.24) sepia(0.1) hue-rotate(6deg)" data-fx="vignette">GRD R (Street)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.04) brightness(1.08) saturate(1.15) sepia(0.08) hue-rotate(-8deg)" data-fx="dream_glow">Insta C (Soft Glow)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.18) brightness(0.95) saturate(1.28) hue-rotate(18deg)" data-fx="leak_cyan">135 NE (Neon Night)</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.06) brightness(1.05) saturate(1.18) sepia(0.14)" data-fx="grain_soft">Portra 400</button>
-            <button type="button" class="filter-chip" data-filter="contrast(0.95) brightness(1.07) saturate(0.84) hue-rotate(-5deg)" data-fx="dream_glow">Milk Cream</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.2) brightness(0.94) saturate(1.1) sepia(0.18) hue-rotate(24deg)" data-fx="vignette">CineStill 800T</button>
-            <button type="button" class="filter-chip" data-filter="sepia(0.38) contrast(1.14) brightness(0.96)" data-fx="leak_warm">Vintage 1998</button>
-            <button type="button" class="filter-chip" data-filter="grayscale(1) contrast(1.35) brightness(1.02)" data-fx="grain_bw">D Classic B&W</button>
-            <button type="button" class="filter-chip" data-filter="grayscale(1) contrast(1.65) brightness(0.9)" data-fx="vignette">Tri-X 400 Noir</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.05) brightness(1.06) saturate(1.26) sepia(0.15) hue-rotate(-14deg)" data-fx="dream_glow">Peach Polaroid</button>
-            <button type="button" class="filter-chip" data-filter="contrast(1.24) saturate(1.32) brightness(0.96)" data-fx="vignette">Vivid Slide</button>
-          </div>
-        </div>
-
-        <div class="slots-bar">
-          <div class="slots-header">
-            <span class="control-label" data-i18n="label_slots">Slot Foto (Klik slot untuk ulangi / ganti)</span>
-          </div>
-          <div id="slotThumbs" class="slot-thumbs"></div>
-        </div>
-      </div>
     </section>
 
-        <aside id="printStage" class="print-stage">
-      <div class="print-header">
-        <span class="control-label" data-i18n="preview_title">Pratinjau Hasil Cetak</span>
-        <span class="mono print-dim" id="canvasSizeLabel">PNG / JPG</span>
-      </div>
-
-      <div class="canvas-stage">
-        <canvas id="outputCanvas"></canvas>
-      </div>
-
-      <div class="customizer-panel">
-        <div class="control-group">
-          <label class="control-label" data-i18n="label_frame">Warna Kertas Bingkai</label>
-          <div class="swatch-row" id="frameSwatches">
-            <button type="button" class="swatch active" data-bg="#FFFFFF" data-fg="#18181B" style="background:#FFFFFF" title="Classic White"></button>
-            <button type="button" class="swatch" data-bg="#141416" data-fg="#F4F4F5" style="background:#141416" title="Midnight Noir"></button>
-            <button type="button" class="swatch" data-bg="#F3EFE6" data-fg="#3E362E" style="background:#F3EFE6" title="Warm Cream"></button>
-            <button type="button" class="swatch" data-bg="#DCE2DC" data-fg="#243026" style="background:#DCE2DC" title="Sage Mist"></button>
-            <button type="button" class="swatch" data-bg="#F2DEDE" data-fg="#4A2528" style="background:#F2DEDE" title="Blush Rose"></button>
-            <button type="button" class="swatch" data-bg="#1E293B" data-fg="#E2E8F0" style="background:#1E293B" title="Cobalt Ink"></button>
-          </div>
+    <!-- 02 // Work Experience Section -->
+    <section id="experience" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">02 // Career Journey</span>
+            <h2>Work Experience</h2>
+            <p>Professional track record in port operations, IT infrastructure support, and technical internships.</p>
         </div>
 
-        <div class="control-group">
-          <div class="pattern-label-row">
-           <label class="control-label" for="captionInput" data-i18n="label_caption">Teks Caption / Acara</label>
-            <button id="toggleDateBtn" class="hud-pill mono" type="button" data-i18n="date_on">TANGGAL: ON</button>
+        <div class="timeline-container">
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <div>
+                        <h3>PT. Indonesia Ferry Property</h3>
+                        <p class="company-sub">Outsourced Vendor for <strong>PT. ASDP Indonesia Ferry (Persero)</strong> • Muntok, West Bangka</p>
+                    </div>
+                    <span class="duration-badge">May 2023 – Present</span>
+                </div>
+
+                <div class="role-progression">
+                    <div class="role-item">
+                        <div class="role-dot active-dot"></div>
+                        <div class="role-content">
+                            <div class="role-title-row">
+                                <h4>IT Support Officer</h4>
+                                <span class="role-date">July 2026 – Present</span>
+                            </div>
+                            <p>Responsible for maintaining local area networks (LAN), MikroTik router failover configurations, CCTV surveillance systems, and troubleshooting operational hardware and ticketing equipment.</p>
+                        </div>
+                    </div>
+
+                    <div class="role-item">
+                        <div class="role-dot"></div>
+                        <div class="role-content">
+                            <div class="role-title-row">
+                                <h4>Ticketing Officer</h4>
+                                <span class="role-date">May 2023 – July 2026</span>
+                            </div>
+                            <p>Handled passenger and vehicle ferry ticket transactions, manifest data verification, thermal receipt printer operations, and frontline customer service.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-card">
+                <div class="timeline-header">
+                    <div>
+                        <h3>Institut Sains dan Bisnis Atma Luhur</h3>
+                        <p class="company-sub">Academic Internship • Pangkalpinang, Bangka Belitung Islands</p>
+                    </div>
+                    <span class="duration-badge">[May 2022 – September 2022]</span>
+                </div>
+
+                <div class="role-progression">
+                    <div class="role-item">
+                        <div class="role-dot"></div>
+                        <div class="role-content">
+                            <div class="role-title-row">
+                                <h4>IT & Network Engineering Intern</h4>
+                            </div>
+                            <p>Assisted in campus computer laboratory maintenance, local network troubleshooting, hardware diagnostics, and administrative system support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 03 // Projects Section -->
+    <section id="portfolio" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">03 // Featured Work</span>
+            <h2>Portfolio & Projects</h2>
+            <p>Selected technical deployments and infrastructure configurations.</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="card tilt-card">
+                <div>
+                    <span class="card-category">Security & Surveillance</span>
+                    <h3>CCTV Installation and Configuration</h3>
+                    <p>Installed and configured a multi-channel CCTV surveillance system, including network cabling, DVR/NVR setup, and remote mobile monitoring.</p>
+                </div>
+                <button type="button" class="card-link open-modal-btn sfx-click" data-project="cctv">View Details →</button>
+            </div>
+
+            <div class="card tilt-card">
+                <div>
+                    <span class="card-category">Network Engineering</span>
+                    <h3>LAN & MikroTik Router Setup</h3>
+                    <p>Designed and configured local area networks, bandwidth management, and dual-WAN failover routing to maintain uninterrupted internet uptime.</p>
+                </div>
+                <button type="button" class="card-link open-modal-btn sfx-click" data-project="mikrotik">View Details →</button>
+            </div>
+
+            <div class="card tilt-card">
+                <div>
+                    <span class="card-category">IT Infrastructure</span>
+                    <h3>Structured Network Cabling</h3>
+                    <p>Executed end-to-end UTP and fiber optic cabling across operational rooms, complete with RJ45 termination, signal testing, and port labeling.</p>
+                </div>
+                <button type="button" class="card-link open-modal-btn sfx-click" data-project="cabling">View Details →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 04 // Contact Section -->
+       <!-- 04 // Hire Me & Contact Section (2 Columns) -->
+    <footer id="contact" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">04 // Hire Me & Connect</span>
+            <h2>Get In Touch</h2>
+            <p>Have an IT infrastructure project, networking opportunity, or collaboration in mind? Reach out directly via the contact details or send a message below.</p>
         </div>
 
-          <div class="pattern-strip" id="patternGroup">
-            <button type="button" class="filter-chip active" data-pattern="newyear">New Year 2027</button>
-            <button type="button" class="filter-chip" data-pattern="christmas">Christmas</button>
-            <button type="button" class="filter-chip" data-pattern="solid" data-i18n="pat_solid">Polos</button>
-            <button type="button" class="filter-chip" data-pattern="polkadot">Polkadot</button>
-            <button type="button" class="filter-chip" data-pattern="grid">Grid</button>
-            <button type="button" class="filter-chip" data-pattern="film">35mm Film</button>
-            <button type="button" class="filter-chip" data-pattern="checker">Checkerboard</button>
-            <button type="button" class="filter-chip" data-pattern="gingham">Gingham</button>
-            <button type="button" class="filter-chip" data-pattern="coquette">Coquette</button>
-            <button type="button" class="filter-chip" data-pattern="newspaper">Newspaper</button>
-            <button type="button" class="filter-chip" data-pattern="eid">Eid Mubarak</button>
-            <button type="button" class="filter-chip" data-pattern="grad">Celebration</button>
-          </div>
+        <div class="contact-bento-grid">
+            <!-- Kolom Kiri: Info Kontak -->
+            <div class="bento-contact-card">
+                <h3 class="bento-card-title">Contact Information</h3>
+                <p class="bento-card-sub">Available for IT Support, Network Administration, and system infrastructure roles.</p>
+
+                <div class="contact-info-list">
+                    <div class="info-item" id="copyEmailBtn" style="cursor: pointer;" title="Click to copy email">
+                        <span class="info-label">OFFICIAL EMAIL (CLICK TO COPY)</span>
+                        <span class="info-value">mnaufaldzaki18@gmail.com</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">BASE LOCATION</span>
+                        <span class="info-value">Muntok, West Bangka, Bangka Belitung Islands</span>
+                    </div>
+
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">LINKEDIN</span>
+                            <span class="info-value">muhammadnaufaldzaki-</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">GITHUB</span>
+                            <span class="info-value">@mnaufaldz</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">INSTAGRAM</span>
+                            <span class="info-value">@nplvswrld</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Formulir Kirim Pesan Langsung -->
+            <div class="bento-contact-card">
+                <h3 class="bento-card-title">Send a Direct Message</h3>
+                <p class="bento-card-sub">Fill out the form below and it will prepare an email directly to my inbox.</p>
+
+                <form id="directMessageForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="senderName">Full Name</label>
+                        <input type="text" id="senderName" placeholder="e.g. Budi Santoso" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderEmail">Your Email</label>
+                        <input type="email" id="senderEmail" placeholder="name@company.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageSubject">Subject</label>
+                        <input type="text" id="messageSubject" placeholder="e.g. Network Infrastructure / IT Support Inquiry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageBody">Message</label>
+                        <textarea id="messageBody" rows="4" placeholder="Write your message or project details here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-bento sfx-click">Send Message →</button>
+                </form>
+            </div>
         </div>
 
-        <div class="control-group">
-          <label class="control-label" for="captionInput" data-i18n="label_caption">Teks Caption (Opsional)</label>
-          <input id="captionInput" class="text-input" type="text" maxlength="34" placeholder="Tulis catatan singkat..." data-i18n-placeholder="ph_caption" />
-          <div class="font-row" id="fontSelector">
-            <button type="button" class="font-btn active" data-font="'Plus Jakarta Sans', sans-serif">Modern</button>
-            <button type="button" class="font-btn" data-font="'Instrument Serif', serif" style="font-family:'Instrument Serif', serif; font-size:15px;">Editorial</button>
-            <button type="button" class="font-btn" data-font="'Caveat', cursive" style="font-family:'Caveat', cursive; font-size:16px;">Handwritten</button>
-            <button type="button" class="font-btn" data-font="'Space Mono', monospace" style="font-family:'Space Mono', monospace; font-size:11px;">Typewriter</button>
-          </div>
+        <div class="copyright">
+            © 2026 Muhammad Naufal Dzaki. All rights reserved.
         </div>
+    </footer>
 
-        <div class="export-actions">
-          <button id="downloadPngBtn" class="btn-primary" type="button">
-            <span data-i18n="dl_png">Unduh PNG</span>
-          </button>
-          <button id="downloadJpgBtn" class="btn-secondary" type="button">
-            <span data-i18n="dl_jpg">Unduh JPG</span>
-          </button>
-          <button id="shareBtn" class="btn-secondary icon-only" type="button" title="Share">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-          </button>
+    <!-- Interactive Project Modal -->
+     <div class="modal-overlay" id="projectModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close sfx-click" id="closeModalBtn">✕</button>
+            <span class="card-category" id="modalCategory">Category</span>
+            <h3 id="modalTitle">Project Title</h3>
+            <p id="modalDesc" class="modal-text">Project details</p>
+            <div class="modal-specs" id="modalSpecs"></div>
+            <div class="tech-stack" id="modalTools" style="justify-content: flex-start;"></div>
         </div>
-      </div>
-    </aside>
-  </main>
+    </div>
 
-  <input id="singleSlotInput" type="file" accept="image/*" hidden />
-  <script src="script.js"></script>
+    <!-- Floating Ambient Music Pill -->
+    <button type="button" class="music-pill sfx-click" id="musicToggleBtn" title="Toggle Ambient Backsound">
+        <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span>
+        </div>
+        <span id="musicLabel">Backsound: Off</span>
+    </button>
+    <audio id="bgAudio" loop src="backsound.mp3"></audio>
+
+    <!-- Copy Email Toast Notification -->
+    <div class="toast-msg" id="toastMsg">✓ Email copied to clipboard!</div>
+
+    <script src="script.js?v=6"></script>
 </body>
 </html>
+
