@@ -231,3 +231,18 @@ document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
     toast.classList.add("show");
     setTimeout(() => toast.classList.remove("show"), 2600);
 });
+
+// 10. Direct Message Form Handler
+const directForm = document.getElementById("directMessageForm");
+if (directForm) {
+    directForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("senderName").value.trim();
+        const email = document.getElementById("senderEmail").value.trim();
+        const subject = document.getElementById("messageSubject").value.trim();
+        const body = document.getElementById("messageBody").value.trim();
+
+        const mailtoBody = `Hi Naufal,%0D%0A%0D%0A${encodeURIComponent(body)}%0D%0A%0D%0A---%0D%0AFrom: ${encodeURIComponent(name)} (${encodeURIComponent(email)})`;
+        window.location.href = `mailto:mnaufaldzaki18@https://gmail.com{encodeURIComponent(subject)}&body=${mailtoBody}`;
+    });
+}

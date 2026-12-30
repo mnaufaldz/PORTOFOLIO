@@ -189,22 +189,90 @@
     </section>
 
     <!-- 04 // Contact Section -->
+       <!-- 04 // Hire Me & Contact Section (2 Columns) -->
     <footer id="contact" class="reveal">
-        <div class="contact-card">
-            <span class="section-eyebrow">04 // Connect</span>
-            <h2>Let's Work Together</h2>
-            <p class="footer-desc">
-                Looking for an IT Support Specialist, Network Technician, or collaborator for your next infrastructure project? Feel free to reach out via email or connect with me on social media.
-            </p>
-            <div class="contact-actions">
-                <button type="button" id="copyEmailBtn" class="contact-btn primary-contact sfx-click">✉ mnaufaldzaki18@gmail.com</button>
-                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="contact-btn sfx-click">LinkedIn ↗</a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="contact-btn sfx-click">Instagram ↗</a>
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-btn sfx-click">GitHub ↗</a>
+        <div class="section-header">
+            <span class="section-eyebrow">04 // Hire Me & Connect</span>
+            <h2>Get In Touch</h2>
+            <p>Have an IT infrastructure project, networking opportunity, or collaboration in mind? Reach out directly via the contact details or send a message below.</p>
+        </div>
+
+        <div class="contact-bento-grid">
+            <!-- Kolom Kiri: Info Kontak -->
+            <div class="bento-contact-card">
+                <h3 class="bento-card-title">Contact Information</h3>
+                <p class="bento-card-sub">Available for IT Support, Network Administration, and system infrastructure roles.</p>
+
+                <div class="contact-info-list">
+                    <div class="info-item" id="copyEmailBtn" style="cursor: pointer;" title="Click to copy email">
+                        <span class="info-label">OFFICIAL EMAIL (CLICK TO COPY)</span>
+                        <span class="info-value">mnaufaldzaki18@gmail.com</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">BASE LOCATION</span>
+                        <span class="info-value">Muntok, West Bangka, Bangka Belitung Islands</span>
+                    </div>
+
+                    <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">LINKEDIN</span>
+                            <span class="info-value">muhammadnaufaldzaki-</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">GITHUB</span>
+                            <span class="info-value">@mnaufaldz</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="info-item link-item">
+                        <div>
+                            <span class="info-label">INSTAGRAM</span>
+                            <span class="info-value">@nplvswrld</span>
+                        </div>
+                        <span class="arrow-icon">↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Formulir Kirim Pesan Langsung -->
+            <div class="bento-contact-card">
+                <h3 class="bento-card-title">Send a Direct Message</h3>
+                <p class="bento-card-sub">Fill out the form below and it will prepare an email directly to my inbox.</p>
+
+                <form id="directMessageForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="senderName">Full Name</label>
+                        <input type="text" id="senderName" placeholder="e.g. Budi Santoso" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderEmail">Your Email</label>
+                        <input type="email" id="senderEmail" placeholder="name@company.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageSubject">Subject</label>
+                        <input type="text" id="messageSubject" placeholder="e.g. Network Infrastructure / IT Support Inquiry" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="messageBody">Message</label>
+                        <textarea id="messageBody" rows="4" placeholder="Write your message or project details here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit-bento sfx-click">Send Message →</button>
+                </form>
             </div>
         </div>
+
         <div class="copyright">
-            © 2026 Muhammad Naufal Dzaki. Built with passion in West Bangka.
+            © 2026 Muhammad Naufal Dzaki. All rights reserved.
         </div>
     </footer>
 
