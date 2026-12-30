@@ -168,21 +168,27 @@ if (photoRing && profilePhoto) {
 // 7. Interactive Project Modal
 const projectInfo = {
     cctv: {
-        cat: "Security & Surveillance",
+        cat: "SECURITY & SURVEILLANCE",
         title: "CCTV Installation & Configuration",
         desc: "Deployed multi-channel IP and analog cameras, configured NVR/DVR recording schedules, set up port forwarding, and enabled remote mobile live monitoring.",
+        env: "Operational Building & Gate Area",
+        outcome: "24/7 Live Surveillance & Recording",
         tools: ["Dahua NVR/DVR", "IP Camera", "PoE Switch", "Mobile Remote View"]
     },
     mikrotik: {
-        cat: "Network Engineering",
+        cat: "NETWORK ENGINEERING",
         title: "LAN & MikroTik Router Setup",
         desc: "Designed local area network topologies, configured DHCP, Simple Queues bandwidth management, and automatic dual-ISP failover routing for continuous uptime.",
+        env: "Local Area Network (LAN)",
+        outcome: "Zero-Downtime Dual-WAN Failover",
         tools: ["MikroTik RouterOS", "Winbox", "Dual-WAN Failover", "LAN Routing"]
     },
     cabling: {
-        cat: "IT Infrastructure",
+        cat: "IT INFRASTRUCTURE",
         title: "Structured Network Cabling",
         desc: "Executed end-to-end Cat6 UTP and fiber optic cable runs between server racks and operational counters, including RJ45 termination, port labeling, and signal testing.",
+        env: "Server Room to Ticketing Counters",
+        outcome: "Clean Patch Panel & Verified Links",
         tools: ["Cat6 UTP", "Fiber Optic", "RJ45 Crimping", "Cable Tester"]
     }
 };
@@ -195,12 +201,14 @@ document.querySelectorAll(".open-modal-btn").forEach(btn => {
         document.getElementById("modalCategory").textContent = item.cat;
         document.getElementById("modalTitle").textContent = item.title;
         document.getElementById("modalDesc").textContent = item.desc;
+        document.getElementById("modalSpecs").innerHTML = `
+            <div class="spec-item"><span>DEPLOYMENT ENV</span><strong>${item.env}</strong></div>
+            <div class="spec-item"><span>KEY OUTCOME</span><strong>${item.outcome}</strong></div>
+        `;
         document.getElementById("modalTools").innerHTML = item.tools.map(t => `<span class="tech-pill">${t}</span>`).join("");
         modal.classList.add("show");
     });
 });
-document.getElementById("closeModalBtn")?.addEventListener("click", () => modal.classList.remove("show"));
-modal?.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("show"); });
 
 // 8. Floating Ambient Music Toggle
 const musicBtn = document.getElementById("musicToggleBtn");
