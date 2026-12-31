@@ -1000,3 +1000,28 @@ button.card-link {
         font-size: 1.1rem;
     }
 }
+
+/* Sembunyikan Kotak Project Title di Bawah & Jadikan Pop-up Melayang */
+.modal-overlay {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(9, 9, 11, 0.88) !important;
+    backdrop-filter: blur(8px) !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 20px !important;
+    z-index: 9999 !important;
+}
+
+.modal-overlay.show {
+    display: flex !important;
+}
+
+.toast-msg {
+    display: none !important;
+}
+
+.toast-msg.show {
+    display: block !important;
+}

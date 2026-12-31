@@ -166,77 +166,28 @@ if (photoRing && profilePhoto) {
 }
 
 // 7. Interactive Project Modal (Versi Bersih)
-const projectInfo = {
-    cctv: {
-        cat: "SECURITY & SURVEILLANCE",
-        title: "CCTV Installation & Configuration",
-        desc: "Deployed multi-channel IP and analog cameras, configured NVR/DVR recording schedules, set up port forwarding, and enabled remote mobile live monitoring.",
-        env: "Operational Building & Gate Area",
-        outcome: "24/7 Live Surveillance & Recording",
-        tools: ["Dahua NVR/DVR", "IP Camera", "PoE Switch", "Mobile Remote View"]
-    },
-    mikrotik: {
-        cat: "NETWORK ENGINEERING",
-        title: "LAN & MikroTik Router Setup",
-        desc: "Designed local area network topologies, configured DHCP, Simple Queues bandwidth management, and automatic dual-ISP failover routing for continuous uptime.",
-        env: "Local Area Network (LAN)",
-        outcome: "Zero-Downtime Dual-WAN Failover",
-        tools: ["MikroTik RouterOS", "Winbox", "Dual-WAN Failover", "LAN Routing"]
-    },
-    cabling: {
-        cat: "IT INFRASTRUCTURE",
-        title: "Structured Network Cabling",
-        desc: "Executed end-to-end Cat6 UTP and fiber optic cable runs between server racks and operational counters, including RJ45 termination, port labeling, and signal testing.",
-        env: "Server Room to Ticketing Counters",
-        outcome: "Clean Patch Panel & Verified Links",
-        tools: ["Cat6 UTP", "Fiber Optic", "RJ45 Crimping", "Cable Tester"]
-    }
-};
+document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".open-modal-btn");
+    const modal = document.getElementById("projectModal");
+    if (!modal) return;
 
-document.addEventListener("DOMContentLoaded", () => {
-    const projectModal = document.getElementById("projectModal");
-    const openButtons = document.querySelectorAll(".open-modal-btn");
-    const closeButton = document.getElementById("closeModalBtn");
+    if (btn) {
+        const item = projectInfo[btn.getAttribute("data-project")];
+        if (!item) return;
 
-    if (projectModal && openButtons.length > 0) {
-        openButtons.forEach(btn => {
-            btn.addEventListener("click", (e) => {
-                e.preventDefault();
-                const projectKey = btn.getAttribute("data-project");
-                const item = projectInfo[projectKey];
-                
-                if (!item) return;
-
-                document.getElementById("modalCategory").textContent = item.cat;
-                document.getElementById("modalTitle").textContent = item.title;
-                document.getElementById("modalDesc").textContent = item.desc;
-
-                const specsContainer = document.getElementById("modalSpecs");
-                if (specsContainer) {
-                    specsContainer.innerHTML = `
-                        <div class="spec-item"><span>DEPLOYMENT ENV</span><strong>${item.env}</strong></div>
-                        <div class="spec-item"><span>KEY OUTCOME</span><strong>${item.outcome}</strong></div>
-                    `;
-                }
-
-                document.getElementById("modalTools").innerHTML = item.tools
-                    .map(t => `<span class="tech-pill">${t}</span>`)
-                    .join("");
-                    
-                projectModal.classList.add("show");
-            });
-        });
+        document.getElementById("modalCategory").textContent = item.cat;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalDesc").textContent = item.desc;
+        document.getElementById("modalSpecs").innerHTML = `
+            <div class="spec-item"><span>DEPLOYMENT ENV</span><strong>${item.env}</strong></div>
+            <div class="spec-item"><span>KEY OUTCOME</span><strong>${item.outcome}</strong></div>
+        `;
+        document.getElementById("modalTools").innerHTML = item.tools.map(t => `<span class="tech-pill">${t}</span>`).join("");
+        modal.classList.add("show");
     }
 
-    if (closeButton && projectModal) {
-        closeButton.addEventListener("click", () => {
-            projectModal.classList.remove("show");
-        });
-        projectModal.addEventListener("click", (e) => {
-            if (e.target === projectModal) {
-                projectModal.classList.remove("show");
-            }
-        });
+    if (e.target.id === "closeModalBtn" || e.target === modal) {
+        modal.classList.remove("show");
     }
 });
 
