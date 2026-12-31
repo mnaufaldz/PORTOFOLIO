@@ -165,7 +165,7 @@ if (photoRing && profilePhoto) {
     });
 }
 
-// 7. Interactive Project Modal
+// 7. Interactive Project Modal (Versi Bersih)
 const projectInfo = {
     cctv: {
         cat: "SECURITY & SURVEILLANCE",
@@ -193,40 +193,52 @@ const projectInfo = {
     }
 };
 
-const modal = document.getElementById("projectModal");
-const openBtns = document.querySelectorAll(".open-modal-btn");
-const closeBtn = document.getElementById("closeModalBtn");
+document.addEventListener("DOMContentLoaded", () => {
+    const projectModal = document.getElementById("projectModal");
+    const openButtons = document.querySelectorAll(".open-modal-btn");
+    const closeButton = document.getElementById("closeModalBtn");
 
-if (modal && openBtns.length > 0) {
-    openBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-            const item = projectInfo[btn.dataset.project];
-            if (!item) return;
-            
-            document.getElementById("modalCategory").textContent = item.cat;
-            document.getElementById("modalTitle").textContent = item.title;
-            document.getElementById("modalDesc").textContent = item.desc;
-            
-            const specsEl = document.getElementById("modalSpecs");
-            if (specsEl) {
-                specsEl.innerHTML = `
-                    <div class="spec-item"><span>DEPLOYMENT ENV</span><strong>${item.env}</strong></div>
-                    <div class="spec-item"><span>KEY OUTCOME</span><strong>${item.outcome}</strong></div>
-                `;
-            }
-            
-            document.getElementById("modalTools").innerHTML = item.tools.map(t => `<span class="tech-pill">${t}</span>`).join("");
-            modal.classList.add("show");
+    if (projectModal && openButtons.length > 0) {
+        openButtons.forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                e.preventDefault();
+                const projectKey = btn.getAttribute("data-project");
+                const item = projectInfo[projectKey];
+                
+                if (!item) return;
+
+                document.getElementById("modalCategory").textContent = item.cat;
+                document.getElementById("modalTitle").textContent = item.title;
+                document.getElementById("modalDesc").textContent = item.desc;
+
+                const specsContainer = document.getElementById("modalSpecs");
+                if (specsContainer) {
+                    specsContainer.innerHTML = `
+                        <div class="spec-item"><span>DEPLOYMENT ENV</span><strong>${item.env}</strong></div>
+                        <div class="spec-item"><span>KEY OUTCOME</span><strong>${item.outcome}</strong></div>
+                    `;
+                }
+
+                document.getElementById("modalTools").innerHTML = item.tools
+                    .map(t => `<span class="tech-pill">${t}</span>`)
+                    .join("");
+                    
+                projectModal.classList.add("show");
+            });
         });
-    });
-}
+    }
 
-if (closeBtn && modal) {
-    closeBtn.addEventListener("click", () => modal.classList.remove("show"));
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) modal.classList.remove("show");
-    });
-}
+    if (closeButton && projectModal) {
+        closeButton.addEventListener("click", () => {
+            projectModal.classList.remove("show");
+        });
+        projectModal.addEventListener("click", (e) => {
+            if (e.target === projectModal) {
+                projectModal.classList.remove("show");
+            }
+        });
+    }
+});
 
 // 8. Floating Ambient Music Toggle
 const musicBtn = document.getElementById("musicToggleBtn");
@@ -234,29 +246,36 @@ const bgAudio = document.getElementById("bgAudio");
 const musicLabel = document.getElementById("musicLabel");
 const equalizer = document.getElementById("equalizer");
 
-musicBtn?.addEventListener("click", () => {
-    if (bgAudio.paused) {
-        bgAudio.volume = 0.35;
-        bgAudio.play().then(() => {
-            musicLabel.textContent = "Backsound: On";
-            equalizer.classList.add("playing");
-        }).catch(() => {
-            musicLabel.textContent = "Add backsound.mp3";
-        });
-    } else {
-        bgAudio.pause();
-        musicLabel.textContent = "Backsound: Off";
-        equalizer.classList.remove("playing");
-    }
-});
+if (musicBtn && bgAudio) {
+    musicBtn.addEventListener("click", () => {
+        if (bgAudio.paused) {
+            bgAudio.volume = 0.35;
+            bgAudio.play().then(() => {
+                musicLabel.textContent = "Backsound: On";
+                equalizer.classList.add("playing");
+            }).catch(() => {
+                musicLabel.textContent = "Add backsound.mp3";
+            });
+        } else {
+            bgAudio.pause();
+            musicLabel.textContent = "Backsound: Off";
+            equalizer.classList.remove("playing");
+        }
+    });
+}
 
 // 9. One-Click Copy Email + Toast Notification
-document.getElementById("copyEmailBtn")?.addEventListener("click", () => {
-    navigator.clipboard.writeText("mnaufaldzaki18@gmail.com");
-    const toast = document.getElementById("toastMsg");
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 2600);
-});
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", () => {
+        navigator.clipboard.writeText("mnaufaldzaki18@gmail.com");
+        const toast = document.getElementById("toastMsg");
+        if (toast) {
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+    });
+}
 
 // 10. Direct Message Form Handler
 const directForm = document.getElementById("directMessageForm");
